@@ -1,6 +1,7 @@
 package com.wanderwildwood.aikotoba.autofill
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import java.security.MessageDigest
 
@@ -11,6 +12,10 @@ import java.security.MessageDigest
  * bank's site, and be handed its password. Any other app, browser or not, is treated as an app:
  * matched by an entry's claim on it, or chosen by hand. A browser not listed here loses only the
  * automatic match by site until it is added.
+ *
+ * The one exception is LineageOS's own browser, Jelly ([BUILT_IN]): whoever built the phone's
+ * system signed it, so there is no one certificate to pin. It is believed only as the copy that
+ * came with the system.
  */
 object Browsers {
     /** Package to the SHA-256 digests (hex, upper case, no colons) of its signing certificates. */
@@ -28,7 +33,17 @@ object Browsers {
         ),
     )
 
+    /** The browser that is part of LineageOS, and so of KompaktOS. */
+    internal const val BUILT_IN = "org.lineageos.jelly"
+
     fun isBrowser(context: Context, packageName: String): Boolean {
+        if (packageName == BUILT_IN) {
+            return try {
+                builtIn(packageName, context.packageManager.getApplicationInfo(packageName, 0).flags)
+            } catch (e: PackageManager.NameNotFoundException) {
+                false
+            }
+        }
         if (packageName !in KNOWN) return false
         val certs = try {
             signers(context, packageName)
@@ -37,6 +52,16 @@ object Browsers {
         }
         return pinned(packageName, certs)
     }
+
+    /**
+     * Whether [packageName], with its ApplicationInfo [flags], is Jelly as it came with the
+     * system. An ordinary install cannot put an app there. A copy updated since is not believed:
+     * a system built with Android's public test keys would take an update from anyone.
+     */
+    internal fun builtIn(packageName: String, flags: Int): Boolean =
+        packageName == BUILT_IN &&
+            flags and ApplicationInfo.FLAG_SYSTEM != 0 &&
+            flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP == 0
 
     /** Whether one of [certs] (a package's signing certificates) is pinned for [packageName]. */
     internal fun pinned(packageName: String, certs: List<ByteArray>, known: Map<String, Set<String>> = KNOWN): Boolean {

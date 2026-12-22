@@ -49,7 +49,8 @@ the backup.
   and a sign-in picked by hand can be remembered for that app. A web page shown inside some other
   app counts as that app, since the app can read what is filled into it, and a pick made on such a
   page is not remembered for the app. The known browsers are Chrome, Firefox, EinkBro, Brave, DuckDuckGo,
-  Vivaldi, Edge and Samsung Internet, each checked by the certificate it is signed with; any other
+  Vivaldi, Edge and Samsung Internet, each checked by the certificate it is signed with, and Jelly,
+  the browser built into LineageOS and KompaktOS, as long as it is the copy that came with the system; any other
   app that opens web pages counts as an app, so its pages are a search away. While the vault is
   locked the offer is a single line that unlocks it.
 - **Locks itself** when the screen goes dark, and after a few minutes away from the app (on

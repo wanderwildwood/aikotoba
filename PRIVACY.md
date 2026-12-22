@@ -55,7 +55,8 @@ data-extraction rules that exclude everything).
   sign-ins. It answers only with entries that name that app or that web site, or with the entry
   you pick yourself, and never keeps what you type in those apps. A web site is believed only from
   a known browser (Chrome, Firefox, EinkBro, Brave, DuckDuckGo, Vivaldi, Edge, Samsung Internet), checked
-  by the certificate it is signed with; any other app is matched only as itself.
+  by the certificate it is signed with, or from Jelly, the browser built into LineageOS and KompaktOS,
+  as long as it is the copy that came with the system; any other app is matched only as itself.
 - **Shared to it.** Links and pictures shared to Passwords are read for two-step codes and not
   kept.
 - **A vault file opened from another app** (Files, a mail app) is opened for now only. If a
