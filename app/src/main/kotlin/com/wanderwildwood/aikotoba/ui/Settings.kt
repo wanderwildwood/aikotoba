@@ -179,7 +179,7 @@ fun SettingsScreen(
                     onPress = { vibrate = !vibrate; prefs.vibrateOnChange = vibrate },
                 )
             }
-            item {
+            if (DarkMode.ownSwitch(context)) item {
                 SettingsRow(
                     title = stringResource(R.string.settings_dark),
                     noteLines = 3,
