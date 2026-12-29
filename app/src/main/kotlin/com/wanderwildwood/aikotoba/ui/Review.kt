@@ -20,6 +20,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.mudita.mmd.components.checkbox.CheckboxMMD
@@ -65,7 +68,7 @@ fun ReviewScreen(found: Found, existing: List<OtpSpec>, onBack: () -> Unit, onAd
                     PlainRow(
                         title = Import.title(spec),
                         note = note.ifBlank { null },
-                        trailing = { CheckboxMMD(checked = chosen[i], onCheckedChange = { chosen[i] = it }) },
+                        trailing = { CheckboxMMD(checked = chosen[i], onCheckedChange = { chosen[i] = it }, modifier = Modifier.semantics { toggleableState = ToggleableState(chosen[i]) }) },
                         onPress = { chosen[i] = !chosen[i] },
                     )
                 }
